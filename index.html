@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026학년도 청주대학교 직무채용박람회 공식 홈페이지</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR & Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cjublue: '#005BAC',      /* 청주대학교 공식 블루 */
+                        cjunavy: '#0C2340',      /* 청주대학교 시그니처 딥 네이비 */
+                        cjuamber: '#D99B00',     /* 골드 포인트 */
+                        cjusky: '#EBF4FC',       /* 연한 배경 블루 */
+                        softgray: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #005BAC;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0C2340;
+        }
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.95; }
+        }
+        .mascot-pulse {
+            animation: pulse-slow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-[#F3F7FA] font-sans text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Top Career Portal Header (Inspired by career.hansung.ac.kr / image_fe1d9f.jpg format adapted to CJU) -->
+    <header class="bg-white border-b border-slate-100 shadow-sm sticky top-0 z-40 transition-all duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- University & Center Logo Alignment -->
+                <div class="flex items-center space-x-3">
+                    <a href="#" class="flex items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" class="h-12 w-auto" aria-label="청주대학교 로고">
+                            <!-- Circular Emblem -->
+                            <circle cx="50" cy="50" r="42" fill="#005BAC" />
+                            <circle cx="50" cy="50" r="38" fill="none" stroke="#FFFFFF" stroke-width="2" />
+                            <polygon points="50,22 75,40 65,74 35,74 25,40" fill="#FFFFFF" />
+                            <polygon points="50,26 71,42 62,70 38,70 29,42" fill="#005BAC" />
+                            <path d="M 42,42 C 42,35 58,35 58,42 L 58,58 C 58,63 42,63 42,58 Z" fill="#FFFFFF" />
+                            <circle cx="50" cy="50" r="4" fill="#005BAC" />
+                            <path d="M 22,50 A 28,28 0 0,1 78,50" id="headerTextPathTop" fill="none" />
+                            <text font-size="6.5" font-weight="bold" fill="#FFFFFF" letter-spacing="0.5">
+                                <textPath href="#headerTextPathTop" startOffset="50%" text-anchor="middle">CHEONGJU UNIVERSITY</textPath>
+                            </text>
+                            <!-- Texts Right -->
+                            <text x="110" y="46" font-family="'Noto Sans KR', sans-serif" font-weight="900" font-size="34" fill="#0C2340" letter-spacing="-1">청주대학교</text>
+                            <text x="110" y="72" font-family="'Noto Sans KR', sans-serif" font-weight="700" font-size="13" fill="#555555" letter-spacing="0.5">대학일자리플러스센터</text>
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu Navigation (Adapted from high fidelity mock reference) -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="#about" class="text-slate-600 hover:text-cjublue font-bold text-sm transition-colors py-2 border-b-2 border-transparent hover:border-cjublue">박람회 소개</a>
+                    <a href="#companies" class="text-slate-600 hover:text-cjublue font-bold text-sm transition-colors py-2 border-b-2 border-transparent hover:border-cjublue">참가기업 라인업</a>
+                    <a href="#schedule" class="text-slate-600 hover:text-cjublue font-bold text-sm transition-colors py-2 border-b-2 border-transparent hover:border-cjublue">프로그램 일정</a>
+                    <a href="#support" class="text-slate-600 hover:text-cjublue font-bold text-sm transition-colors py-2 border-b-2 border-transparent hover:border-cjublue">취업상담/지원</a>
+                    <a href="#notices" class="text-slate-600 hover:text-cjublue font-bold text-sm transition-colors py-2 border-b-2 border-transparent hover:border-cjublue">커뮤니티</a>
+                </nav>
+
+                <!-- CTA & Access Button Group -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="openRegisterModal()" class="bg-cjublue hover:bg-cjunavy text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transform active:scale-95 transition-all duration-150 flex items-center gap-2">
+                        <i class="fa-solid fa-plane-departure"></i>
+                        <span>사전 신청하기</span>
+                    </button>
+                    <!-- Mobile Hamburger -->
+                    <button class="lg:hidden text-slate-700 hover:text-cjublue p-2 rounded-lg" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 shadow-inner">
+            <a href="#about" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-cjusky font-medium text-sm">박람회 소개</a>
+            <a href="#companies" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-cjusky font-medium text-sm">참가기업 라인업</a>
+            <a href="#schedule" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-cjusky font-medium text-sm">프로그램 일정</a>
+            <a href="#support" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-cjusky font-medium text-sm">취업상담/지원</a>
+            <a href="#notices" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-cjusky font-medium text-sm">커뮤니티</a>
+        </div>
+    </header>
+
+    <!-- Reconstructed Hero Banner (Directly matches ChatGPT Image 2026학년도 청주대학교 직무채용박람회) -->
+    <section class="relative bg-gradient-to-r from-[#03366C] to-[#0A1B3D] text-white overflow-hidden py-10 lg:py-16 shadow-lg border-b-4 border-cjublue">
+        <!-- Accent curved elements mimicking background curves in source image -->
+        <div class="absolute bottom-0 right-0 left-0 h-24 bg-gradient-to-t from-cjunavy/40 to-transparent pointer-events-none"></div>
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute right-10 top-10 w-80 h-80 bg-cyan-400/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left Banner Text Column -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Top Small Badges -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="bg-white/10 text-white text-xs font-semibold px-3 py-1 rounded-full border border-white/20">2026학년도</span>
+                        <span class="bg-blue-500 text-white text-xs font-black px-4 py-1 rounded-full uppercase tracking-wider shadow-sm font-montserrat">CJU JOB CAREER FAIR</span>
+                    </div>
+
+                    <!-- Main Core Title -->
+                    <div class="space-y-1">
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
+                            청주대학교 직무채용박람회
+                        </h2>
+                    </div>
+
+                    <!-- Sub Slogan Strips (Replicating exact text from image) -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <div class="bg-cjublue text-white font-bold text-sm sm:text-base px-4 py-2 rounded-lg border-l-4 border-cjuamber shadow-md flex items-center gap-2 max-w-max">
+                            <i class="fa-solid fa-bullseye text-cjuamber"></i>
+                            <span>진로를 설계하고, 취업의 기회를 만나다!</span>
+                        </div>
+                        <div class="bg-white/10 text-slate-100 font-medium text-sm px-4 py-2 rounded-lg backdrop-blur-sm border border-white/10 flex items-center gap-2 max-w-max">
+                            <span>내가 찾는 진로와 커리어를 현장에서 만나다!</span>
+                        </div>
+                    </div>
+
+                    <!-- Date & Venue Details Bar -->
+                    <div class="bg-black/20 rounded-2xl p-4 border border-white/10 max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-cjuamber/20 flex items-center justify-center text-cjuamber">
+                                <i class="fa-solid fa-calendar-days text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-300 font-bold uppercase tracking-wider">일시</p>
+                                <p class="text-sm font-black text-white">2026년 09월 08일 (화) 13:00 ~ 17:00</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-400/20 flex items-center justify-center text-blue-300">
+                                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-slate-300 font-bold uppercase tracking-wider">장소</p>
+                                <p class="text-sm font-black text-white">청주대학교 중앙도서관 1층</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lower Slogan Accent -->
+                    <p class="text-xs sm:text-sm text-blue-200 font-medium italic font-serif">
+                        "당신의 가능성이 커리어가 되는 곳, 청주대학교!"
+                    </p>
+                </div>
+
+                <!-- Right Mascot & Circular Emblem Column (Pure CSS/SVG Render) -->
+                <div class="lg:col-span-4 flex flex-col items-center justify-center relative py-4">
+                    <!-- Floating circular emblem mockup from top right of the banner image -->
+                    <div class="absolute -top-6 right-2 w-32 h-32 bg-white/5 border border-white/10 rounded-full flex flex-col items-center justify-center backdrop-blur-sm p-2 text-center shadow-lg">
+                        <span class="text-[8px] text-blue-200 font-bold tracking-widest leading-none">"미래로, 세계로의 상상!"</span>
+                        <div class="my-1.5 w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 to-indigo-900 flex items-center justify-center border-2 border-cjuamber/40">
+                            <span class="text-xs font-black text-white tracking-widest font-montserrat">CCS</span>
+                        </div>
+                        <span class="text-[8px] text-slate-400 font-light scale-90">All Rights Reserved</span>
+                    </div>
+
+                    <!-- SVG Vector Mascot (Reconstructed based on cutest white and blue bird-like mascot in source banner) -->
+                    <div class="w-48 h-48 mascot-pulse relative mt-10 lg:mt-0">
+                        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xl">
+                            <!-- Shadow -->
+                            <ellipse cx="100" cy="180" rx="45" ry="10" fill="#05122E" opacity="0.4" />
+                            
+                            <!-- Mascot Crest / Antenna -->
+                            <path d="M 100,55 Q 115,35 118,42 Q 120,50 105,58 Z" fill="#005BAC" />
+                            <circle cx="118" cy="40" r="5" fill="#FF4D4D" />
+                            
+                            <!-- Mascot Head / Body -->
+                            <circle cx="100" cy="110" r="52" fill="#FFFFFF" stroke="#0C2340" stroke-width="4"/>
+                            
+                            <!-- Outer Blue Body Coating / Wings -->
+                            <path d="M 46,120 Q 30,125 40,145 Q 52,150 56,126" fill="#005BAC" stroke="#0C2340" stroke-width="3" />
+                            <path d="M 154,120 Q 170,125 160,145 Q 148,150 144,126" fill="#005BAC" stroke="#0C2340" stroke-width="3" />
+                            
+                            <!-- Cute Face Elements -->
+                            <!-- Big Black Eyes -->
+                            <circle cx="80" cy="105" r="7" fill="#0C2340" />
+                            <circle cx="83" cy="102" r="2.5" fill="#FFFFFF" />
+                            <circle cx="120" cy="105" r="7" fill="#0C2340" />
+                            <circle cx="123" cy="102" r="2.5" fill="#FFFFFF" />
+                            
+                            <!-- Blush -->
+                            <ellipse cx="74" cy="115" rx="5" ry="3" fill="#FFB3B3" />
+                            <ellipse cx="126" cy="115" rx="5" ry="3" fill="#FFB3B3" />
+                            
+                            <!-- Beak / Smile -->
+                            <path d="M 95,110 Q 100,120 105,110 Z" fill="#FFA500" stroke="#0C2340" stroke-width="2" />
+                            
+                            <!-- Cute Chest Shield Badge with "C" emblem as shown in the source character -->
+                            <circle cx="100" cy="145" r="16" fill="#005BAC" stroke="#FFFFFF" stroke-width="2" />
+                            <circle cx="100" cy="145" r="12" fill="#FFFFFF" />
+                            <!-- Letter C representation inside belly badge -->
+                            <path d="M 104,141 A 4.5,4.5 0 1,0 104,149" fill="none" stroke="#005BAC" stroke-width="2.5" stroke-linecap="round" />
+                            
+                            <!-- Tiny Legs -->
+                            <rect x="85" y="158" width="10" height="15" rx="4" fill="#FFA500" stroke="#0C2340" stroke-width="2" />
+                            <rect x="105" y="158" width="10" height="15" rx="4" fill="#FFA500" stroke="#0C2340" stroke-width="2" />
+                        </svg>
+                    </div>
+
+                    <!-- Tiny companion mascot representation -->
+                    <div class="absolute -bottom-2 left-6 w-16 h-16 opacity-85">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <circle cx="100" cy="110" r="50" fill="#FFFFFF" stroke="#0C2340" stroke-width="4"/>
+                            <circle cx="82" cy="105" r="6" fill="#0C2340" />
+                            <circle cx="118" cy="105" r="6" fill="#0C2340" />
+                            <path d="M 96,112 Q 100,120 104,112 Z" fill="#FFA500" stroke="#0C2340" stroke-width="2" />
+                            <circle cx="100" cy="145" r="12" fill="#005BAC" />
+                            <path d="M 103,142 A 3.5,3.5 0 1,0 103,148" fill="none" stroke="#FFFFFF" stroke-width="2" />
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Pillar Cards (Matches footer cards from official banner) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-100 p-4 sm:p-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- Pillar 1 -->
+                <div class="bg-[#F8FAFC] hover:bg-cjusky/50 p-5 rounded-2xl border border-slate-100 hover:border-cjublue/30 transition-all duration-300 flex items-start space-x-4 group cursor-pointer" onclick="scrollToAnchor('companies')">
+                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-cjublue flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm group-hover:text-cjublue transition-colors">채용상담</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">기업 인사담당자와 1:1 맞춤 상담 지원</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-[#F8FAFC] hover:bg-cjusky/50 p-5 rounded-2xl border border-slate-100 hover:border-cjublue/30 transition-all duration-300 flex items-start space-x-4 group cursor-pointer" onclick="scrollToAnchor('schedule')">
+                    <div class="w-12 h-12 rounded-xl bg-orange-100 text-kguorange flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm group-hover:text-cjublue transition-colors">현직자 멘토링</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">직무별 현직자와 진솔한 직무 이야기 교류</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-[#F8FAFC] hover:bg-cjusky/50 p-5 rounded-2xl border border-slate-100 hover:border-cjublue/30 transition-all duration-300 flex items-start space-x-4 group cursor-pointer" onclick="scrollToAnchor('companies')">
+                    <div class="w-12 h-12 rounded-xl bg-green-100 text-kgugreen flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-handshake-simple"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm group-hover:text-cjublue transition-colors">기업 만남</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">우수기업 채용정보 및 공식 채용설명회</p>
+                    </div>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div class="bg-[#F8FAFC] hover:bg-cjusky/50 p-5 rounded-2xl border border-slate-100 hover:border-cjublue/30 transition-all duration-300 flex items-start space-x-4 group cursor-pointer" onclick="scrollToAnchor('support')">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm group-hover:text-cjublue transition-colors">취업역량 강화</h4>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">이력서·면접 정밀 컨설팅 및 특별 세미나</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Interactive Grid Structure (Left Content Area + Right Board Widget Area matching image_fe1d9f.jpg) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- LEFT PANEL: Enterprise Search, Detailed Programs, Real-time status (Col 7) -->
+            <div class="lg:col-span-7 space-y-8">
+                
+                <!-- Enterprise Search Widget -->
+                <div id="companies" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-2.5 h-6 bg-cjublue rounded-full"></span>
+                            <h3 class="text-lg font-black text-slate-800">참가기업 라인업 & 매칭 부스</h3>
+                        </div>
+                        <span class="text-xs text-slate-400 font-bold">총 16개 핵심기업 / 22개 동문 부스</span>
+                    </div>
+
+                    <!-- Filter Control Groups -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterCompanies('all')" class="company-tab-btn active bg-cjublue text-white text-xs px-3 py-1.5 rounded-lg font-bold transition-all">전체보기</button>
+                        <button onclick="filterCompanies('it')" class="company-tab-btn bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs px-3 py-1.5 rounded-lg font-bold transition-all">IT/SW/개발</button>
+                        <button onclick="filterCompanies('manufacturing')" class="company-tab-btn bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs px-3 py-1.5 rounded-lg font-bold transition-all">제조/엔지니어링</button>
+                        <button onclick="filterCompanies('bio')" class="company-tab-btn bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs px-3 py-1.5 rounded-lg font-bold transition-all">바이오/제약</button>
+                        <button onclick="filterCompanies('mkt')" class="company-tab-btn bg-slate-100 text-slate-600 hover:bg-slate-200 text-xs px-3 py-1.5 rounded-lg font-bold transition-all">마케팅/기획</button>
+                    </div>
+
+                    <!-- Dynamic Card Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="companies-grid">
+                        <!-- Enterprise Card 1 -->
+                        <div class="company-card bg-[#F8FAFC] p-4 rounded-2xl border border-slate-100 flex items-center justify-between" data-category="it">
+                            <div class="space-y-1">
+                                <span class="text-[9px] bg-blue-50 text-cjublue px-2 py-0.5 rounded font-black uppercase">IT/SW</span>
+                                <h4 class="font-bold text-sm text-slate-800">네이버(NAVER)</h4>
+                                <p class="text-xs text-slate-400">서비스 기획 및 클라우드 아키텍트</p>
+                            </div>
+                            <span class="text-[10px] bg-emerald-50 text-emerald-600 font-bold px-2 py-1 rounded">D-Day 부스</span>
+                        </div>
+                        <!-- Enterprise Card 2 -->
+                        <div class="company-card bg-[#F8FAFC] p-4 rounded-2xl border border-slate-100 flex items-center justify-between" data-category="it">
+                            <div class="space-y-1">
+                                <span class="text-[9px] bg-blue-50 text-cjublue px-2 py-0.5 rounded font-black uppercase">IT/SW</span>
+                                <h4 class="font-bold text-sm text-slate-800">넷마블(Netmarble)</h4>
+                                <p class="text-xs text-slate-400">게임 개발 및 엔진 엔지니어링</p>
+                            </div>
+                            <span class="text-[10px] bg-emerald-50 text-emerald-600 font-bold px-2 py-1 rounded">D-Day 부스</span>
+                        </div>
+                        <!-- Enterprise Card 3 -->
+                        <div class="company-card bg-[#F8FAFC] p-4 rounded-2xl border border-slate-100 flex items-center justify-between" data-category="manufacturing">
+                            <div class="space-y-1">
+                                <span class="text-[9px] bg-orange-50 text-kguorange px-2 py-0.5 rounded font-black uppercase">제조</span>
+                                <h4 class="font-bold text-sm text-slate-800">현대오토에버</h4>
+                                <p class="text-xs text-slate-400">차량 전장 SW 엔지니어링</p>
+                            </div>
+                            <span class="text-[10px] bg-emerald-50 text-emerald-600 font-bold px-2 py-1 rounded">D-Day 부스</span>
+                        </div>
+                        <!-- Enterprise Card 4 -->
+                        <div class="company-card bg-[#F8FAFC] p-4 rounded-2xl border border-slate-100 flex items-center justify-between" data-category="bio">
+                            <div class="space-y-1">
+                                <span class="text-[9px] bg-green-50 text-kgugreen px-2 py-0.5 rounded font-black uppercase">바이오</span>
+                                <h4 class="font-bold text-sm text-slate-800">셀트리온제약</h4>
+                                <p class="text-xs text-slate-400">품질관리(QC) 및 생산공정 기술</p>
+                            </div>
+                            <span class="text-[10px] bg-emerald-50 text-emerald-600 font-bold px-2 py-1 rounded">D-Day 부스</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Funnel Status Mini Widget -->
+                <div class="bg-gradient-to-r from-cjunavy to-cjublue rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/5 rounded-full pointer-events-none"></div>
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-chart-pie text-cjuamber"></i>
+                            <h4 class="font-bold text-sm">실시간 참가 현황 스태츠</h4>
+                        </div>
+                        <span class="text-[10px] bg-white/20 text-white font-bold px-2 py-0.5 rounded-full">LIVE</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-blue-200">온라인 사전신청</p>
+                            <p class="text-xl font-extrabold mt-1 text-white">842명</p>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-blue-200">D-Day 예약매칭</p>
+                            <p class="text-xl font-extrabold mt-1 text-cjuamber">420건</p>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-blue-200">에델바이스 마일리지</p>
+                            <p class="text-xl font-extrabold mt-1 text-emerald-300">10점 즉시적립</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Program Timeline Schedule -->
+                <div id="schedule" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-6">
+                    <div class="flex items-center space-x-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-6 bg-cjuamber rounded-full"></span>
+                        <h3 class="text-lg font-black text-slate-800">박람회 운영 타임라인 (09/08)</h3>
+                    </div>
+
+                    <div class="relative border-l-2 border-slate-100 pl-6 ml-3 space-y-6">
+                        <!-- Item 1 -->
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-cjublue border-4 border-white shadow"></div>
+                            <span class="text-xs font-bold text-cjublue">13:00 ~ 13:30</span>
+                            <h4 class="font-bold text-sm text-slate-800 mt-1">개회식 및 메인 특강 오리엔테이션</h4>
+                            <p class="text-xs text-slate-500 mt-1">대학일자리플러스센터 개막 인사 및 D-Day 기업 면접 매칭 타임테이블 배포</p>
+                        </div>
+                        <!-- Item 2 -->
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-cjuamber border-4 border-white shadow"></div>
+                            <span class="text-xs font-bold text-cjuamber">13:30 ~ 15:00</span>
+                            <h4 class="font-bold text-sm text-slate-800 mt-1">1:1 기업 인사담당자 현장 채용상담 및 동문상담</h4>
+                            <p class="text-xs text-slate-500 mt-1">중앙도서관 1층 현장 부스에서 이력서 확인 및 1차 면접 진행</p>
+                        </div>
+                        <!-- Item 3 -->
+                        <div class="relative">
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-purple-500 border-4 border-white shadow"></div>
+                            <span class="text-xs font-bold text-purple-500">15:00 ~ 16:30</span>
+                            <h4 class="font-bold text-sm text-slate-800 mt-1">청주대 취업 명사 초청 실전 면접 특강</h4>
+                            <p class="text-xs text-slate-500 mt-1">대기업 채용전형 트렌드 극복전략 및 2차 실전 심층면접 준비 노하우 공개</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL: Tab Announcements & Job Listings Section (Col 5 - Matches style in image_fe1d9f.jpg) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Tab Board Component -->
+                <div id="notices" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <!-- Tab Headers (High Fidelity adaptation of Hansung Univ style) -->
+                        <div class="flex border-b border-slate-100 mb-4 overflow-x-auto gap-2 pb-1" id="board-tabs">
+                            <button onclick="switchBoardTab('recommended')" class="board-tab-btn active text-xs font-bold pb-2 border-b-2 border-cjublue text-cjublue px-2 whitespace-nowrap">추천채용</button>
+                            <button onclick="switchBoardTab('briefings')" class="board-tab-btn text-xs font-bold pb-2 border-b-2 border-transparent text-slate-500 hover:text-cjublue px-2 whitespace-nowrap">채용설명회</button>
+                            <button onclick="switchBoardTab('notices')" class="board-tab-btn text-xs font-bold pb-2 border-b-2 border-transparent text-slate-500 hover:text-cjublue px-2 whitespace-nowrap">공지사항</button>
+                        </div>
+
+                        <!-- Dynamic List Content -->
+                        <div class="space-y-3" id="board-content-area">
+                            <!-- Injected dynamically via Javascript based on select -->
+                        </div>
+                    </div>
+
+                    <!-- Dynamic More Button Link -->
+                    <div class="border-t border-slate-100 pt-4 mt-6 text-center">
+                        <a href="#notices" class="text-xs text-cjublue font-bold hover:underline flex items-center justify-center gap-1">
+                            <span>콘텐츠 더보기</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Support Widget (image_fe1d9f.jpg Right Column Inspiration) -->
+                <div id="support" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+                    <div class="flex items-center space-x-2 pb-2 border-b border-slate-100">
+                        <i class="fa-solid fa-headset text-cjuamber"></i>
+                        <h4 class="font-bold text-sm text-slate-800">대학일자리플러스센터 전담 컨설팅</h4>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        이력서 표준 이메일 전송, 자기소개서 기재 가이드 첨삭 등 박람회 참가 전 집중 코칭을 무료로 신청하세요.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="openRegisterModal()" class="bg-[#F8FAFC] hover:bg-cjusky/50 border border-slate-100 text-[11px] font-bold py-2.5 rounded-xl text-cjublue transition-all text-center">
+                            자기소개서 첨삭신청
+                        </button>
+                        <button onclick="openRegisterModal()" class="bg-[#F8FAFC] hover:bg-cjusky/50 border border-slate-100 text-[11px] font-bold py-2.5 rounded-xl text-cjublue transition-all text-center">
+                            화상 가상면접 신청
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Banner Card ad -->
+                <div class="bg-gradient-to-br from-cjuamber to-amber-600 rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full pointer-events-none"></div>
+                    <span class="text-[9px] bg-black/20 text-white font-bold px-2 py-0.5 rounded-md">에델바이스 특전</span>
+                    <h4 class="text-base font-black mt-2 leading-snug">박람회 참여인원 전원<br>대학 마일리지 장학혜택 연동!</h4>
+                    <p class="text-[10px] text-amber-100 mt-2">사전신청 및 스탬프 완료자 대상 GEM/에델바이스 마일리지 전산 자동 부여</p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer Section with official copyright and disclaimer -->
+    <footer class="bg-cjunavy text-slate-400 text-xs py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 border-b border-white/5 pb-6">
+                <!-- University Branding Footer -->
+                <div class="flex items-center space-x-3">
+                    <div class="bg-white/10 p-1.5 rounded-lg">
+                        <span class="text-white font-black tracking-widest text-sm px-1.5">CJU</span>
+                    </div>
+                    <div>
+                        <p class="text-white font-bold">청주대학교 대학일자리플러스센터</p>
+                        <p class="text-[10px] text-slate-500">진로를 설계하고, 취업의 기회를 만나다!</p>
+                    </div>
+                </div>
+                <!-- Contact info -->
+                <p class="text-[11px] text-slate-400 text-center md:text-right">
+                    TEL: 043-229-8114 / 충청북도 청주시 청원구 대성로 298 청주대학교
+                </p>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-2 text-[10px] text-slate-500">
+                <p>본 페이지는 2026학년도 청주대학교 직무채용박람회의 공식 안내 및 성과 연동 시뮬레이션용 가상 홈페이지 포털입니다.</p>
+                <p>© 2026 CHEONGJU UNIVERSITY. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pre-Registration Modal Component (Interactive) -->
+    <div id="register-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 transform scale-95 transition-all duration-300" id="modal-container">
+            
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-cjunavy to-cjublue text-white p-6 relative">
+                <button onclick="closeRegisterModal()" class="absolute top-4 right-4 text-white/80 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span class="text-[10px] bg-white/20 text-white font-bold px-2 py-0.5 rounded-md uppercase tracking-wider font-montserrat">EDELWEISS MILEAGE LINK</span>
+                <h3 class="text-xl font-extrabold mt-2">직무채용박람회 사전 참가 신청</h3>
+                <p class="text-xs text-blue-200 mt-1">간편 등록 즉시 에델바이스 마일리지가 가상 적립됩니다.</p>
+            </div>
+
+            <!-- Modal Form / Card Content -->
+            <div class="p-6 space-y-4" id="modal-body">
+                <!-- Registration Form -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-xs font-bold text-slate-600 block mb-1">성명</label>
+                        <input type="text" id="reg-name" placeholder="청전이" class="w-full text-sm border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-cjublue">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs font-bold text-slate-600 block mb-1">소속 학과</label>
+                            <input type="text" id="reg-dept" placeholder="컴퓨터공학과" class="w-full text-sm border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-cjublue">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-600 block mb-1">학년</label>
+                            <select id="reg-grade" class="w-full text-sm border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-cjublue">
+                                <option value="1">1학년</option>
+                                <option value="2">2학년</option>
+                                <option value="3">3학년</option>
+                                <option value="4">4학년/졸업생</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-600 block mb-1">관심 직무 도메인</label>
+                        <select id="reg-interest" class="w-full text-sm border border-slate-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-cjublue">
+                            <option value="IT/SW 개발">IT/SW 개발 (네이버, 넷마블 등)</option>
+                            <option value="바이오/제약">바이오/제약 (셀트리온제약 등)</option>
+                            <option value="제조 엔지니어링">제조 엔지니어링 (현대오토에버 등)</option>
+                            <option value="마케팅/기획">마케팅 및 경영지원</option>
+                        </select>
+                    </div>
+
+                    <!-- Privacy & Information Consent Checkbox -->
+                    <div class="bg-[#F8FAFC] p-3 rounded-xl border border-slate-100 flex items-start space-x-2">
+                        <input type="checkbox" id="reg-consent" class="mt-0.5 rounded text-cjublue focus:ring-cjublue cursor-pointer">
+                        <label for="reg-consent" class="text-[10px] text-slate-500 leading-normal cursor-pointer">
+                            [필수] 개인정보 수집·이용 및 제3자(참가기업 인사담당자) 제공 등에 동의하며 역량 마일리지 적립을 위한 학적 정보 매칭에 동의합니다.
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Trigger -->
+                <button onclick="submitPreRegistration()" class="w-full bg-cjublue hover:bg-cjunavy text-white font-bold py-3 rounded-2xl shadow-lg transition-all text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-gift"></i>
+                    <span>사전 신청 완료 & 마일리지 적립</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification Container -->
+    <div id="toast-notif" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 text-white rounded-2xl px-5 py-3 shadow-2xl border border-slate-700 flex items-center space-x-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="text-xs font-semibold" id="toast-text">신청이 완료되었습니다!</span>
+        </div>
+    </div>
+
+    <!-- Custom UI Interaction Logics -->
+    <script>
+        // High fidelity Tab Content arrays reflecting both source boards
+        const boardData = {
+            recommended: [
+                { badge: '★교수님 추천', title: '(주)네패스 반도체 후공정 개발/생산 신입 인재 채용 (~09/15)', date: '08-30' },
+                { badge: 'CJU 우수추천', title: '셀트리온제약 글로벌 품질보증(QA) 부문 신입 충원 (~09/12)', date: '08-29' },
+                { badge: '대기업 채용', title: '현대오토에버 차량제어 SW 부문 하반기 공채 접수 시작 (~09/08)', date: '08-28' },
+                { badge: '지역 강소', title: '(주)에코프로비엠 연구개발/기획 부문 추천 채용 전형 (~09/10)', date: '08-25' }
+            ],
+            briefings: [
+                { badge: '채용박람회', title: '네이버 클라우드 기획자 현장 1:1 상담 사전 예약 타임테이블 오픈', date: '08-29' },
+                { badge: '동문멘토링', title: '카카오/토스 활약 중인 청주대 동문 22인의 직무 토크 쇼 안내', date: '08-28' },
+                { badge: '채용설명회', title: '넷마블 게임 아키텍쳐 직무 온라인 사전 설명회 및 Q&A 링크', date: '08-27' },
+                { badge: '현장면접', title: '중앙도서관 1층 현장 면접 부스 및 타임 라인 최종 수정 배포', date: '08-26' }
+            ],
+            notices: [
+                { badge: '박람회 공지', title: '[공지] 2026 직무채용박람회 사전 신청 가이드 및 참가 혜택 리스트', date: '08-30' },
+                { badge: '특전 혜택', title: '박람회 참여율에 따른 에델바이스 역량 마일리지 전산 반영 규칙 안내', date: '08-29' },
+                { badge: '안내사항', title: '사전 자소서 무료 진단 및 대학일자리플러스센터 이력서 양식 양도', date: '08-28' },
+                { badge: '준비물', title: 'D-Day 참가자 대상 면접용 정장 대여 서비스 및 개인 포트폴리오 준비법', date: '08-24' }
+            ]
+        };
+
+        // Switch Tab on Board widget
+        function switchBoardTab(tabId) {
+            // Update active state in UI tabs
+            document.querySelectorAll('.board-tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-cjublue', 'border-cjublue');
+                btn.classList.add('text-slate-500', 'border-transparent');
+            });
+
+            // Find current and set active
+            const clickedBtn = event.currentTarget;
+            clickedBtn.classList.remove('text-slate-500', 'border-transparent');
+            clickedBtn.classList.add('active', 'text-cjublue', 'border-cjublue');
+
+            // Render Board Elements
+            renderBoardItems(tabId);
+        }
+
+        // Render board items inside board grid container
+        function renderBoardItems(tabId) {
+            const container = document.getElementById('board-content-area');
+            const items = boardData[tabId];
+            
+            let html = '';
+            items.forEach(item => {
+                html += `
+                    <div class="flex items-center justify-between p-3 bg-[#F8FAFC] hover:bg-cjusky/30 border border-slate-100 rounded-2xl transition-all duration-200 cursor-pointer">
+                        <div class="flex items-center space-x-3 overflow-hidden">
+                            <span class="text-[9px] font-black bg-blue-50 text-cjublue px-2 py-0.5 rounded shrink-0">${item.badge}</span>
+                            <span class="text-xs font-medium text-slate-700 truncate hover:text-cjublue">${item.title}</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-mono pl-2 shrink-0">${item.date}</span>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // Filter Companies list on IT, Bio, etc
+        function filterCompanies(category) {
+            // Adjust active status
+            document.querySelectorAll('.company-tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-cjublue', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+            });
+
+            const clicked = event.currentTarget;
+            clicked.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+            clicked.classList.add('active', 'bg-cjublue', 'text-white');
+
+            const cards = document.querySelectorAll('.company-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Open Modal Trigger
+        function openRegisterModal() {
+            const modal = document.getElementById('register-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('modal-container').classList.remove('scale-95');
+                document.getElementById('modal-container').classList.add('scale-100');
+            }, 50);
+        }
+
+        // Close Modal Trigger
+        function closeRegisterModal() {
+            document.getElementById('modal-container').classList.remove('scale-100');
+            document.getElementById('modal-container').classList.add('scale-95');
+            setTimeout(() => {
+                document.getElementById('register-modal').classList.add('hidden');
+            }, 200);
+        }
+
+        // Custom Submission Simulation logic
+        function submitPreRegistration() {
+            const name = document.getElementById('reg-name').value;
+            const dept = document.getElementById('reg-dept').value;
+            const consent = document.getElementById('reg-consent').checked;
+
+            if(!name || !dept) {
+                showToast("모든 학적 정보 기재란을 올바르게 채워주세요.");
+                return;
+            }
+            if(!consent) {
+                showToast("필수 동의 조항에 체크하셔야 마일리지가 가상 적립됩니다.");
+                return;
+            }
+
+            // Success Transition
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <div class="text-center py-6 space-y-4 animate-fade-in">
+                    <div class="w-16 h-16 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center text-3xl mx-auto shadow-inner">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="text-lg font-black text-slate-800">사전 참가신청 최종 완료!</h4>
+                        <p class="text-xs text-slate-500">${name} 학생(${dept})의 에델바이스 계정으로 마일리지 전산 예약이 연동되었습니다.</p>
+                    </div>
+                    
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-left space-y-2">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-500">지급 대상 학적:</span>
+                            <span class="font-bold text-slate-700">${dept} / ${name}</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-500">에델바이스 가상 적립금:</span>
+                            <span class="font-bold text-emerald-600">GEM 비교과 마일리지 10점</span>
+                        </div>
+                    </div>
+
+                    <button onclick="closeRegisterModal()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-2xl text-xs transition-all">
+                        메인 페이지로 돌아가기
+                    </button>
+                </div>
+            `;
+            showToast("사전신청 완료 및 에델바이스 마일리지가 가상 적립되었습니다!");
+        }
+
+        // Show Toast Utility
+        function showToast(text) {
+            const toast = document.getElementById('toast-notif');
+            document.getElementById('toast-text').innerText = text;
+            
+            toast.classList.remove('opacity-0', 'translate-y-20', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-20', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // Scroll to specific section ID helper
+        function scrollToAnchor(id) {
+            const target = document.getElementById(id);
+            if(target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Toggle mobile hamburger
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Initialize board tab data on window load
+        window.onload = function() {
+            renderBoardItems('recommended');
+        }
+    </script>
+</body>
+</html>
